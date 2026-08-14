@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hichri Marwa — AI / Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EAF0EE;
+    --paper-2: #E1EAE6;
+    --ink: #14232A;
+    --ink-soft: #3F5A5A;
+    --pine: #0F6B5C;
+    --pine-deep: #0A4A40;
+    --ochre: #C1892E;
+    --line: rgba(20,35,42,0.14);
+    --contour: rgba(15,107,92,0.16);
+    --maxw: 920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--pine); color:var(--paper);}
+
+  a{color:inherit;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* Contour background — the signature element */
+  .contours{
+    position:absolute; inset:0; width:100%; height:100%;
+    z-index:0; pointer-events:none;
+  }
+  .contours path{
+    fill:none;
+    stroke:var(--contour);
+    stroke-width:1.1;
+  }
+
+  header.hero{
+    position:relative;
+    overflow:hidden;
+    padding:76px 0 64px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    position:relative; z-index:1;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--pine-deep);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px; background:var(--pine);
+  }
+  h1.name{
+    position:relative; z-index:1;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(42px, 7vw, 72px);
+    line-height:0.98;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  h1.name em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--pine-deep);
+  }
+  .tagline{
+    position:relative; z-index:1;
+    max-width:560px;
+    font-size:17.5px;
+    color:var(--ink-soft);
+    margin:0 0 30px;
+  }
+  .hero-meta{
+    position:relative; z-index:1;
+    display:flex; flex-wrap:wrap; gap:10px 26px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .hero-meta a{ text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px; margin-right:2px; }
+  .hero-meta a:hover{ border-color:var(--pine); color:var(--pine-deep); }
+
+  section{ padding:56px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+
+  .sec-head{
+    display:flex; align-items:baseline; gap:16px;
+    margin-bottom:30px;
+  }
+  .sec-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; color:var(--pine);
+  }
+  h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:28px;
+    margin:0;
+    letter-spacing:-0.005em;
+  }
+
+  p.lede{
+    max-width:640px;
+    color:var(--ink-soft);
+    font-size:16px;
+  }
+
+  /* Skills */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:22px 40px;
+  }
+  .skill-cat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--pine-deep);
+    margin-bottom:8px;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-size:13.5px;
+    padding:5px 11px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    background:var(--paper-2);
+    color:var(--ink);
+  }
+
+  /* Projects */
+  .project{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .project:first-of-type{ border-top:none; padding-top:0; }
+  .proj-index{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+    padding-top:4px;
+  }
+  .proj-index .stack{
+    display:block; margin-top:10px; color:var(--pine-deep); line-height:1.6;
+  }
+  h3.proj-title{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:21px;
+    margin:0 0 10px;
+  }
+  .proj-list{
+    margin:0; padding-left:18px; color:var(--ink-soft); font-size:15px;
+  }
+  .proj-list li{ margin-bottom:5px; }
+
+  /* Experience / Education */
+  .timeline-item{
+    display:grid;
+    grid-template-columns:160px 1fr;
+    gap:24px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .timeline-item:first-of-type{ border-top:none; padding-top:0; }
+  .tl-period{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .tl-role{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:19px;
+    margin:0 0 3px;
+  }
+  .tl-org{
+    font-size:14px;
+    color:var(--pine-deep);
+    margin-bottom:10px;
+  }
+  .tl-list{ margin:0; padding-left:18px; color:var(--ink-soft); font-size:14.5px; }
+  .tl-list li{ margin-bottom:4px; }
+
+  /* Footer */
+  footer{
+    padding:50px 0 60px;
+    position:relative;
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;
+  }
+  .footer-cta h2{ font-size:26px; margin-bottom:8px; }
+  .footer-links{
+    display:flex; flex-direction:column; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+  }
+  .footer-links a{ margin-bottom:2px; }
+  .footer-links a{ text-decoration:none; }
+  .footer-links a:hover{ color:var(--pine-deep); }
+  .foot-note{
+    margin-top:36px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    opacity:.75;
+  }
+
+  @media (max-width: 680px){
+    .skill-grid{ grid-template-columns:1fr; }
+    .project, .timeline-item{ grid-template-columns:1fr; gap:8px; }
+    .proj-index{ padding-top:0; }
+  }
+
+  :focus-visible{ outline:2px solid var(--pine); outline-offset:3px; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="contours" viewBox="0 0 920 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M -20 420 C 120 380, 200 460, 340 400 C 480 340, 560 430, 700 380 C 800 350, 860 400, 940 360" />
+    <path d="M -20 450 C 130 410, 210 480, 350 430 C 490 375, 570 455, 710 410 C 810 380, 870 425, 940 390" />
+    <path d="M -20 480 C 140 445, 220 500, 360 460 C 500 410, 580 480, 720 440 C 820 415, 880 450, 940 420" />
+    <path d="M -20 500 C 150 475, 230 520, 370 485 C 510 445, 590 505, 730 470 C 830 448, 890 475, 940 450" />
+    <path d="M -20 100 C 100 60, 180 130, 300 90 C 420 50, 500 120, 620 80 C 740 40, 820 90, 940 60" />
+    <path d="M -20 130 C 110 95, 190 155, 310 120 C 430 82, 510 145, 630 110 C 750 75, 830 112, 940 90" />
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">Nabeul, Tunisia — Available for remote work</p>
+    <h1 class="name">Hichri Marwa<br><em>AI &amp; Data Engineer</em></h1>
+    <p class="tagline">Final-year Computer Engineering student (AI &amp; Data Science) who builds ML pipelines, NLP services, and BI dashboards — and has spent since 2018 turning technical ideas into explanations people actually understand.</p>
+    <div class="hero-meta">
+      <a href="mailto:hichrimarwa295@gmail.com">hichrimarwa295@gmail.com</a>
+      <a href="tel:+21650850912">+216 50 850 912</a>
+      <a href="https://linkedin.com/in/hichri-marwa-8332b5124" target="_blank" rel="noopener">linkedin.com/in/hichri-marwa-8332b5124</a>
+      <a href="https://github.com/marwa5" target="_blank" rel="noopener">github.com/marwa5</a>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Technical skills</h2>
+    </div>
+    <div class="skill-grid">
+      <div>
+        <div class="skill-cat">Programming</div>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">JavaScript</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-cat">AI &amp; Machine Learning</div>
+        <div class="chip-row">
+          <span class="chip">Machine Learning</span><span class="chip">Scikit-learn</span><span class="chip">NLP</span><span class="chip">LLMs</span><span class="chip">Generative AI</span><span class="chip">RAG fundamentals</span><span class="chip">Model evaluation</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-cat">Data Science</div>
+        <div class="chip-row">
+          <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Data cleaning</span><span class="chip">EDA</span><span class="chip">Data visualization</span><span class="chip">Statistical analysis</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-cat">Backend &amp; Software Eng.</div>
+        <div class="chip-row">
+          <span class="chip">REST APIs</span><span class="chip">FastAPI</span><span class="chip">Spring Boot</span><span class="chip">React</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-cat">Databases</div>
+        <div class="chip-row">
+          <span class="chip">MySQL</span><span class="chip">SQL</span><span class="chip">Relational databases</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-cat">DevOps &amp; MLOps</div>
+        <div class="chip-row">
+          <span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">Git / GitHub</span><span class="chip">CI/CD fundamentals</span><span class="chip">MLflow</span><span class="chip">MLOps fundamentals</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-cat">Business Intelligence</div>
+        <div class="chip-row">
+          <span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">Dashboards</span><span class="chip">KPI reporting</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-cat">AI Tools</div>
+        <div class="chip-row">
+          <span class="chip">Generative AI tools</span><span class="chip">AI-assisted research</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="project">
+      <div class="proj-index">P.01
+        <span class="stack">Python<br>NLP<br>Spring Boot<br>Docker<br>MySQL</span>
+      </div>
+      <div>
+        <h3 class="proj-title">AI Tutor — Intelligent Learning Platform</h3>
+        <ul class="proj-list">
+          <li>Developed an intelligent learning platform integrating AI/NLP capabilities.</li>
+          <li>Implemented a dedicated NLP service for processing textual data.</li>
+          <li>Designed a multi-service architecture using Docker containers.</li>
+          <li>Integrated backend services with databases and AI-related components.</li>
+          <li>Worked on API-based communication between application components.</li>
+          <li>Troubleshot application, dependency, Docker, and backend integration issues.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="proj-index">P.02
+        <span class="stack">Python<br>Machine Learning<br>Pandas<br>NumPy<br>Scikit-learn</span>
+      </div>
+      <div>
+        <h3 class="proj-title">Flood Risk Prediction — Northern Tunisia</h3>
+        <ul class="proj-list">
+          <li>Prepared and cleaned datasets for machine learning.</li>
+          <li>Performed exploratory data analysis and data visualization.</li>
+          <li>Engineered features and trained machine learning models.</li>
+          <li>Evaluated model performance using appropriate metrics.</li>
+          <li>Analyzed model outputs and interpreted results.</li>
+          <li>Developed the project with a focus on predicting flood-risk patterns.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="proj-index">P.03
+        <span class="stack">Python<br>SQL<br>Power BI<br>Excel</span>
+      </div>
+      <div>
+        <h3 class="proj-title">Business Intelligence &amp; Data Analysis</h3>
+        <ul class="proj-list">
+          <li>Performed data cleaning, transformation, and analysis.</li>
+          <li>Developed interactive Power BI dashboards.</li>
+          <li>Created KPIs and business performance indicators.</li>
+          <li>Used SQL for data extraction and analysis.</li>
+          <li>Presented analytical results through visual reports.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Experience</h2>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-period">2018 — Present</div>
+      <div>
+        <h3 class="tl-role">Director &amp; Trainer</h3>
+        <div class="tl-org">Centre Al-Afak, Soliman, Tunisia</div>
+        <ul class="tl-list">
+          <li>Manage the daily operations of an educational center and coordinate learning activities.</li>
+          <li>Design and deliver structured training sessions adapted to different learner levels.</li>
+          <li>Create exercises, practical activities, and educational materials.</li>
+          <li>Evaluate learner performance and provide individualized feedback.</li>
+          <li>Explain technical and academic concepts clearly to learners with different backgrounds.</li>
+          <li>Diagnose learning difficulties and develop appropriate solutions.</li>
+          <li>Plan educational programs, schedules, and learning objectives.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>Education &amp; training</h2>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-period">2023 — 2026</div>
+      <div>
+        <h3 class="tl-role">Engineering Degree, Computer Science</h3>
+        <div class="tl-org">AI &amp; Data Science — ITEAM University, Tunisia</div>
+        <p class="proj-list" style="margin-left:0; padding-left:0; list-style:none; color:var(--ink-soft); font-size:14.5px;">
+          Artificial Intelligence · Data Science · Machine Learning · Big Data · Business Intelligence · Python Programming · Database Systems · DevOps · MLOps · Cloud &amp; Software Engineering
+        </p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-period">Additional</div>
+      <div>
+        <h3 class="tl-role">Continuing training</h3>
+        <div class="tl-org">Self-directed &amp; program coursework</div>
+        <div class="chip-row">
+          <span class="chip">Python Programming</span>
+          <span class="chip">Data Science &amp; ML</span>
+          <span class="chip">Business Intelligence &amp; Big Data</span>
+          <span class="chip">DevOps &amp; MLOps</span>
+          <span class="chip">Docker &amp; Containerization</span>
+          <span class="chip">AI / Generative AI fundamentals</span>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-period">Languages</div>
+      <div>
+        <div class="chip-row">
+          <span class="chip">Arabic — Native</span>
+          <span class="chip">French — Professional</span>
+          <span class="chip">English — Professional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-cta">
+      <h2>Let's talk.</h2>
+      <p class="lede" style="margin:0;">Open to remote, freelance, and contract work — AI engineering, AI evaluation, Python / software engineering, data science, and technical training.</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:hichrimarwa295@gmail.com">hichrimarwa295@gmail.com</a>
+      <a href="tel:+21650850912">+216 50 850 912</a>
+      <a href="https://linkedin.com/in/hichri-marwa-8332b5124" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/marwa5" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="wrap foot-note">Soliman, Nabeul, Tunisia — Remote / Freelance / Flexible schedule</div>
+</footer>
+
+</body>
+</html>
